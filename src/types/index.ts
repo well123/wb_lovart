@@ -1,4 +1,6 @@
 // 基础类型定义
+// API相关类型
+export * from './api';
 export interface Point {
   x: number;
   y: number;

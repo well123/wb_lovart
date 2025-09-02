@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { ChatMessage, AIGenerateRequest } from '@/types';
+import { AIService } from '@/services/aiService';
 
 interface AIStore {
   // 对话状态
@@ -71,15 +72,7 @@ export const useAIStore = create<AIStore>()(
         set({ isGenerating: true });
         
         try {
-          const response = await fetch('/api/ai/generate', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(request),
-          });
-          
-          const result = await response.json();
+          const result = await AIService.generateImage(request);
           
           if (result.success && result.imageUrl) {
             // 添加生成的图片到对话
@@ -112,15 +105,7 @@ export const useAIStore = create<AIStore>()(
         set({ isGenerating: true });
         
         try {
-          const response = await fetch('/api/ai/remove-background', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ imageUrl }),
-          });
-          
-          const result = await response.json();
+          const result = await AIService.removeBackground({ imageUrl });
           
           if (result.success && result.imageUrl) {
             get().addMessage({
@@ -152,15 +137,10 @@ export const useAIStore = create<AIStore>()(
         set({ isGenerating: true });
         
         try {
-          const response = await fetch('/api/ai/enhance', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ imageUrl, type }),
+          const result = await AIService.enhanceImage({ 
+            imageUrl, 
+            type: type as 'upscale' | 'denoise' | 'colorize' | 'sharpen' | 'restore'
           });
-          
-          const result = await response.json();
           
           if (result.success && result.imageUrl) {
             get().addMessage({
