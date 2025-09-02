@@ -1,0 +1,527 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* 浮动面板样式 - 更紧凑 */
+  .floating-panel {
+    @apply bg-white/95 backdrop-blur-sm border border-gray-200 rounded-lg shadow-md;
+  }
+  
+  .floating-panel-compact {
+    @apply bg-white/90 backdrop-blur-sm border border-gray-200/80 rounded-lg shadow-sm;
+  }
+  
+  /* 工具按钮样式 - 更小更紧凑 */
+  .tool-button {
+    @apply w-8 h-8 rounded-md flex items-center justify-center transition-all duration-200;
+    @apply hover:bg-gray-100 active:scale-95;
+  }
+  
+  .tool-button-small {
+    @apply w-8 h-8 rounded-md flex items-center justify-center transition-all duration-200;
+    @apply hover:bg-gray-100 active:scale-95;
+    @apply mx-auto;
+  }
+  
+  .tool-button.active {
+    @apply bg-blue-100 text-blue-600 shadow-sm;
+  }
+  
+  .tool-button-small.active {
+    @apply bg-blue-100 text-blue-600 shadow-sm;
+  }
+  
+  /* 滚动条样式 */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+  }
+  
+  /* AI对话样式 */
+  .message-user {
+    @apply bg-blue-500 text-white rounded-2xl rounded-br-md px-4 py-2 max-w-xs ml-auto;
+  }
+  
+  .message-assistant {
+    @apply bg-gray-100 text-gray-800 rounded-2xl rounded-bl-md px-4 py-2 max-w-xs mr-auto;
+  }
+  
+  /* 画布样式 */
+  .canvas-container {
+    @apply relative overflow-hidden;
+    background-image: 
+      linear-gradient(45deg, #f8f9fa 25%, transparent 25%), 
+      linear-gradient(-45deg, #f8f9fa 25%, transparent 25%), 
+      linear-gradient(45deg, transparent 75%, #f8f9fa 75%), 
+      linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  
+  /* 拖拽样式 */
+  .drag-over {
+    @apply border-2 border-dashed border-blue-400 bg-blue-50/50;
+  }
+  
+  /* 动画 */
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+  
+  .slide-left {
+    animation: slideLeft 0.3s ease-out;
+  }
+  
+  .slide-right {
+    animation: slideRight 0.3s ease-out;
+  }
+  
+  .scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+  
+  .scale-out {
+    animation: scaleOut 0.2s ease-in;
+  }
+  
+  .pulse-glow {
+    animation: pulseGlow 2s infinite;
+  }
+  
+  .bounce-in {
+    animation: bounceIn 0.4s ease-out;
+  }
+  
+  .rotate-in {
+    animation: rotateIn 0.3s ease-out;
+  }
+  
+  /* 悬停动画 */
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .hover-scale {
+    transition: transform 0.2s ease;
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+  
+  .hover-glow {
+    transition: box-shadow 0.2s ease;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  
+  /* 工具按钮增强动画 */
+  .tool-button {
+    @apply w-8 h-8 rounded-md flex items-center justify-center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    @apply hover:bg-gray-100 active:scale-95;
+  }
+  
+  .tool-button-small {
+    @apply w-8 h-8 rounded-md flex items-center justify-center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    @apply hover:bg-gray-100 active:scale-95;
+    @apply mx-auto;
+  }
+  
+  .tool-button.active {
+    @apply bg-blue-100 text-blue-600 shadow-sm;
+    animation: activePulse 0.3s ease-out;
+  }
+  
+  .tool-button-small.active {
+    @apply bg-blue-100 text-blue-600 shadow-sm;
+    animation: activePulse 0.3s ease-out;
+  }
+  
+  /* 面板动画 */
+  .floating-panel {
+    @apply bg-white/95 backdrop-blur-sm border border-gray-200 rounded-lg shadow-md;
+    animation: panelSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .floating-panel-compact {
+    @apply bg-white/90 backdrop-blur-sm border border-gray-200/80 rounded-lg shadow-sm;
+    animation: panelSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* 选择框动画 */
+  .selection-box {
+    animation: selectionPulse 0.6s ease-in-out;
+  }
+  
+  /* 加载动画 */
+  .loading-dots {
+    animation: loadingDots 1.4s infinite;
+  }
+  
+  /* 画布元素动画 */
+  .canvas-element {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .canvas-element:hover {
+    filter: brightness(1.05);
+  }
+}
+
+@layer utilities {
+  /* 文本省略 */
+  .text-ellipsis {
+    @apply truncate;
+  }
+  
+  /* 禁用选择 */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  /* 禁用拖拽 */
+  .no-drag {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+  }
+}
+
+/* 键盘快捷键提示 */
+.kbd {
+  @apply inline-block px-2 py-1 text-xs font-mono bg-gray-200 border border-gray-300 rounded;
+}
+
+/* 加载状态 */
+.loading-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 基础动画关键帧 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+  }
+}
+
+@keyframes activePulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes panelSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes selectionPulse {
+  0% {
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    border-color: rgba(59, 130, 246, 0.8);
+  }
+  100% {
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+}
+
+@keyframes loadingDots {
+  0%, 80%, 100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* 自定义滑块样式 */
+.slider {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: #f3f4f6 !important;
+  cursor: pointer !important;
+  height: 3px !important;
+  border-radius: 1.5px !important;
+  border: none !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+}
+
+/* 强制cursor样式 */
+.cursor-grab {
+  cursor: grab !important;
+}
+
+.cursor-grabbing {
+  cursor: grabbing !important;
+}
+
+.cursor-default {
+  cursor: default !important;
+}
+
+/* 确保UI元素不受cursor样式影响 */
+.floating-panel-compact,
+.tool-button-small,
+button,
+input,
+textarea,
+select {
+  cursor: pointer !important;
+}
+
+/* 图层面板等UI元素 */
+[class*="Panel"],
+[class*="Modal"],
+[class*="Modal"] * {
+  cursor: default !important;
+}
+
+.slider::-webkit-slider-track {
+  background: #f3f4f6 !important;
+  height: 3px !important;
+  border-radius: 1.5px !important;
+  border: none !important;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: #ffffff !important;
+  height: 14px !important;
+  width: 14px !important;
+  border-radius: 50% !important;
+  border: 2px solid #9ca3af !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  margin-top: -5.5px !important;
+  transition: all 0.2s ease !important;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  border-color: #6b7280 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+  transform: scale(1.1) !important;
+}
+
+.slider::-webkit-slider-thumb:active {
+  border-color: #4b5563 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) !important;
+  transform: scale(1.05) !important;
+}
+
+.slider::-moz-range-track {
+  background: #f3f4f6 !important;
+  height: 3px !important;
+  border-radius: 1.5px !important;
+  border: none !important;
+}
+
+.slider::-moz-range-thumb {
+  background: #ffffff !important;
+  height: 14px !important;
+  width: 14px !important;
+  border-radius: 50% !important;
+  border: 2px solid #9ca3af !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+}
+
+.slider::-moz-range-thumb:hover {
+  border-color: #6b7280 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+  transform: scale(1.1) !important;
+}
+
+.slider::-moz-range-thumb:active {
+  border-color: #4b5563 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2) !important;
+  transform: scale(1.05) !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .floating-panel {
+    @apply w-full mx-4;
+  }
+}
